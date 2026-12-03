@@ -38,4 +38,4 @@ AP50 là diện tích dưới đường precision–recall của từng lớp �
 ## 5. Giới hạn
 
 - Bộ test có 30 ảnh từ ba đoạn ghi. Các khung hình cùng đoạn có thể giống nhau về góc camera, bối cảnh và ánh sáng. Lớp `truck` và `pedestrian` có ít box test, nên một vài lỗi có thể làm AP50 thay đổi rõ. Các kết quả mô tả ba đoạn test này và cần thêm dữ liệu độc lập để đánh giá khả năng tổng quát.
-- Dừng ở vòng 2 sau khi hoàn thành hai vòng active learning bắt buộc. `models/final.pt` lấy từ checkpoint vòng 2. Nếu có thêm hai giờ, bước tiếp theo là rà danh sách vòng 3, bổ sung ảnh có người đi bộ bị che hoặc trong bóng râm từ pool, và đo lại theo cấu hình hiện tại. Một tập đánh giá từ các đoạn ghi khác sẽ giúp kiểm tra khả năng tổng quát mà vẫn giữ nguyên bộ test Day 19.
+- Dừng ở vòng 2 sau khi hoàn thành hai vòng active learning bắt buộc. `models/final.pt` lấy từ checkpoint vòng 2. Nếu có thêm hai giờ, ưu tiên bổ sung ảnh trong pool có người đi bộ bị che hoặc trong bóng râm để kiểm tra liệu thêm mẫu khó có cải thiện AP50 của lớp này. Một tập đánh giá từ các đoạn ghi khác sẽ giúp kiểm tra khả năng tổng quát mà vẫn giữ nguyên bộ test Day 19.
